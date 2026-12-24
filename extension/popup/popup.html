@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DLSS Anything</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+</head>
+<body class="popup">
+  <header>
+    <img src="../icons/icon-32.png" alt="" width="20" height="20">
+    <h1>DLSS Anything</h1>
+  </header>
+
+  <section id="tab">
+    <label class="switch-row">
+      <span>
+        <strong id="site-label">This page</strong>
+        <small id="tab-detail">Checking…</small>
+      </span>
+      <input type="checkbox" id="enabled" role="switch" disabled>
+    </label>
+  </section>
+
+  <section>
+    <h2>Picture</h2>
+    <label class="slider-row" for="strength">
+      <span class="slider-label">Strength</span>
+      <input type="range" id="strength" min="0" max="100" step="5">
+      <output id="strength-value" for="strength">100%</output>
+    </label>
+    <small class="hint">Blends the render over the original. Instant, no re-render.</small>
+    <label class="select-row" for="look">
+      <span>Look</span>
+      <select id="look">
+        <option value="natural">Natural</option>
+        <option value="detail-only">Detail only (keeps colours)</option>
+        <option value="gentle">Gentle (faces, film grain)</option>
+        <option value="strong">Strong (low-bitrate streams)</option>
+        <option value="custom" disabled>Custom (see Settings)</option>
+      </select>
+    </label>
+    <small class="hint">The in-game DLSS 5 controls. Re-renders from the playhead.</small>
+  </section>
+
+  <section>
+    <h2>Performance</h2>
+    <label class="select-row" for="performance">
+      <span>Preset</span>
+      <select id="performance">
+        <option value="max">Max performance</option>
+        <option value="balanced">Balanced</option>
+        <option value="quality">Quality</option>
+        <option value="custom" disabled>Custom (see Settings)</option>
+      </select>
+    </label>
+    <small class="hint" id="performance-detail"></small>
+    <label class="switch-row" style="margin-top: 10px">
+      <span>
+        <strong>Wait for DLSS</strong>
+        <small>Pause while the render catches up.</small>
+      </span>
+      <input type="checkbox" id="buffer" role="switch">
+    </label>
+  </section>
+
+  <section id="compare-section">
+    <h2>Compare</h2>
+    <div class="segmented" role="radiogroup" aria-label="Compare mode">
+      <label><input type="radio" name="compare" value="off"><span>DLSS 5</span></label>
+      <label><input type="radio" name="compare" value="split"><span>Split</span></label>
+      <label><input type="radio" name="compare" value="original"><span>Original</span></label>
+    </div>
+    <label class="slider-row">Split position <input type="range" id="split" min="5" max="95" step="1"></label>
+  </section>
+
+  <section id="master-section">
+    <h2>Master switch</h2>
+    <button id="master" class="primary">Open DLSS 5 switch</button>
+    <small class="hint">The switch window opens with Edge and controls DLSS 5 on YouTube, Bilibili and Plex.</small>
+  </section>
+
+  <section>
+    <h2>System</h2>
+    <dl id="system">
+      <dt>GPU</dt><dd id="gpu">…</dd>
+      <dt>Runtime</dt><dd id="runtime">…</dd>
+      <dt>Bridge</dt><dd id="bridge">…</dd>
+    </dl>
+    <p id="problems" class="problems" hidden></p>
+    <button id="popup-setup" class="primary" hidden>Set up the companion app</button>
+    <button id="grant" hidden>Allow access to your Plex server…</button>
+  </section>
+
+  <footer>
+    <span><a href="#" id="options">Settings</a> · <a href="#" id="setup">Setup</a></span>
+    <span class="keys"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> toggle</span>
+  </footer>
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

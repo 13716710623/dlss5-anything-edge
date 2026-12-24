@@ -1,0 +1,103 @@
+body.power {
+  width: 100%;
+  padding: 14px 16px 10px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.power .top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.power .top img {
+  border-radius: 6px;
+  flex: none;
+}
+
+.power .title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.power .sub {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.power .master-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.power .master-row strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.power .master-row small {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.power input[role="switch"] {
+  width: 50px;
+  height: 28px;
+  border-radius: 14px;
+}
+
+.power input[role="switch"]::after {
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+}
+
+.power input[role="switch"]:checked::after {
+  transform: translateX(22px);
+}
+
+.power .bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.power .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.power .badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.power.on .badge::before {
+  background: var(--good);
+}
+
+.power a {
+  color: var(--accent);
+  text-decoration: none;
+}

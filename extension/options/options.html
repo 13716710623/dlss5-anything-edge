@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DLSS Anything settings</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+</head>
+<body class="options">
+  <header>
+    <img src="../icons/icon-32.png" alt="" width="24" height="24">
+    <h1>DLSS Anything settings</h1>
+  </header>
+
+  <section>
+    <h2>Rendering</h2>
+    <label class="field">
+      <span>Source quality<p>The stream fed to the neural pass. Upstream measured 8.4 ms a frame at 1080p30 and 15.4 ms at 1440p30 on an RTX 5090, so 1080p keeps 60 fps video near real time.</p></span>
+      <select id="maxHeight">
+        <option value="720">720p</option>
+        <option value="1080">1080p (recommended)</option>
+        <option value="1440">1440p</option>
+        <option value="2160">2160p</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>DLSS Super Resolution<p>Upscales before the neural pass, as NVIDIA orders the stages. Much heavier; best on paused or buffered viewing.</p></span>
+      <select id="upscale">
+        <option value="off">Off (native size)</option>
+        <option value="1440p">To 1440p</option>
+        <option value="2160p">To 2160p</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Render ahead<p>Stop rendering this far past the playhead.</p></span>
+      <select id="aheadLimit">
+        <option value="60">1 minute</option>
+        <option value="240">4 minutes</option>
+        <option value="900">15 minutes</option>
+        <option value="3600">1 hour</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Job length<p>Seconds of source per helper job. Shorter reacts faster to seeks; longer amortises start-up.</p></span>
+      <input type="number" id="window" min="10" max="120" step="5">
+    </label>
+  </section>
+
+  <section>
+    <h2>Look</h2>
+    <p class="note">The DLSS 5 controls games expose, with the same names and ranges (RenoDX). A change re-renders from the playhead. For a quick blend toward the original, use <strong>Strength</strong> in the popup instead: it is instant.</p>
+    <label class="field">
+      <span>Preset<p>The four looks the DLSS 5 Video Player ships. Upstream measured them: all render in the same time.</p></span>
+      <select id="lookPreset">
+        <option value="natural">Natural</option>
+        <option value="detail-only">Detail only (keeps colours)</option>
+        <option value="gentle">Gentle (faces, film grain)</option>
+        <option value="strong">Strong (low-bitrate streams)</option>
+        <option value="custom" disabled>Custom</option>
+      </select>
+    </label>
+    <label class="field range-field">
+      <span>Intensity <output data-for="intensity"></output><p>Overall strength of the neural pass. 0 turns it off.</p></span>
+      <input type="range" id="intensity" min="0" max="2" step="0.05" data-look>
+    </label>
+    <label class="field range-field">
+      <span>Local structure <output data-for="detail"></output><p>Fine detail and texture.</p></span>
+      <input type="range" id="detail" min="0" max="2" step="0.05" data-look>
+    </label>
+    <label class="field range-field">
+      <span>Colour <output data-for="colour"></output><p>How far the model may change colours. 0 keeps the source grade.</p></span>
+      <input type="range" id="colour" min="0" max="1" step="0.05" data-look>
+    </label>
+    <label class="field range-field">
+      <span>Local tone <output data-for="tone"></output><p>Local contrast and lighting.</p></span>
+      <input type="range" id="tone" min="0" max="2" step="0.05" data-look>
+    </label>
+    <label class="field range-field">
+      <span>Skin structure <output data-for="skin"></output><p>Detail on faces and skin; lower reads less waxy. −1 follows local structure.</p></span>
+      <input type="range" id="skin" min="-1" max="1" step="0.05" data-look>
+    </label>
+    <label class="field range-field">
+      <span>Passes <output data-for="passes"></output><p>Runs the model up to four times per frame. Each pass costs a full neural render. Windows (RenoDX) only.</p></span>
+      <input type="range" id="passes" min="1" max="4" step="1" data-look>
+    </label>
+    <label class="field">
+      <span>Style<p>The model's built-in rendering styles.</p></span>
+      <select id="style" data-look>
+        <option value="0">Standard</option>
+        <option value="1">Natural (softer)</option>
+        <option value="2">Cinematic (film look)</option>
+      </select>
+    </label>
+    <p class="note">On a Mac, local tone, skin structure and style need an MLX-DLSS build with the network-control flags (see README); an older build uses the closest available mapping.</p>
+  </section>
+
+  <section>
+    <h2>Neural Upstream</h2>
+    <label class="field">
+      <span>Neural pass on a small frame<p>Runs DLSS 5 neural rendering on a downscaled frame, then upscales the result. This is the community "Neural Upstream" order. It is much faster (the neural pass costs roughly in proportion to pixels) but softer than NVIDIA's order, which upscales first. On a Mac, turn this on.</p></span>
+      <input type="checkbox" id="neuralUpstream" role="switch">
+    </label>
+    <label class="field">
+      <span>Neural resolution<p>Frame height the neural pass sees.</p></span>
+      <select id="neuralHeight">
+        <option value="180">180p (fastest)</option>
+        <option value="240">240p</option>
+        <option value="270">270p (Mac balanced)</option>
+        <option value="360">360p</option>
+        <option value="480">480p</option>
+        <option value="540">540p (RTX balanced)</option>
+        <option value="720">720p</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Render frame rate<p>The neural cost is per frame, so rendering 60 fps video at 30 fps halves it. The overlay shows each rendered frame twice. On an M4 Pro, 270p at 30 fps renders 60 fps video at 1.3× real time.</p></span>
+      <select id="fpsCap">
+        <option value="0">Source frame rate</option>
+        <option value="30">Up to 30 fps</option>
+        <option value="24">Up to 24 fps</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Upscaler<p>DLSS Super Resolution runs after the neural pass (Windows: back to the source size or the Super Resolution target above; Mac: 2×, needs an SR model). RTX Video Super Resolution sends the small render to the browser and lets the NVIDIA driver upscale it, so the companion app skips that work; it renders at least 360p, the smallest input VSR takes. "Browser" is a plain upscale.</p>
+        <p id="vsrNote" class="note" hidden></p></span>
+      <select id="upstreamUpscaler">
+        <option value="dlss">DLSS Super Resolution</option>
+        <option value="vsr">RTX Video Super Resolution (NVIDIA RTX, Windows)</option>
+        <option value="browser">Browser (plain upscale)</option>
+      </select>
+    </label>
+  </section>
+
+  <section>
+    <h2>Playback</h2>
+    <label class="field">
+      <span>Delivery codec<p>The render is HEVC. Auto re-encodes to H.264 only when this browser cannot decode HEVC.</p></span>
+      <select id="codec">
+        <option value="auto">Auto</option>
+        <option value="hevc">HEVC (remux only)</option>
+        <option value="h264">H.264 (NVENC re-encode)</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Wait for DLSS<p>When the render falls behind, pause the video until a few seconds are ready instead of showing the original. Useful on slower GPUs and on Macs, where rendering runs below real time.</p></span>
+      <input type="checkbox" id="bufferMode" role="switch">
+    </label>
+    <label class="field">
+      <span>Status badge<p>Small indicator in the corner of the video.</p></span>
+      <input type="checkbox" id="showHud" role="switch">
+    </label>
+    <label class="field">
+      <span>Start automatically<p>Turn DLSS 5 on for every supported video.</p></span>
+      <input type="checkbox" id="autoEnable" role="switch">
+    </label>
+  </section>
+
+  <section>
+    <h2>Self-hosted Plex</h2>
+    <p class="note">Plex Web on app.plex.tv and *.plex.direct works out of the box. If you open Plex Web directly from your server (for example <code>http://192.168.1.20:32400/web</code>), add that origin here so the extension may run there. The bridge must allow it as well: <code>dlss5-bridge configure --add-plex-origin http://192.168.1.20:32400</code>.</p>
+    <textarea id="plexOrigins" placeholder="http://192.168.1.20:32400"></textarea>
+    <button id="savePlex" class="primary">Allow these origins</button>
+    <small id="plexResult"></small>
+  </section>
+
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

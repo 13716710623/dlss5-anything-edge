@@ -1,0 +1,115 @@
+{
+  "manifest_version": 3,
+  "name": "DLSS Anything",
+  "short_name": "DLSS Anything",
+  "version": "0.1.3",
+  "description": "Runs YouTube, Bilibili and Plex video through DLSS 5 neural rendering on your own GPU, via a local companion app.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "webRequest",
+    "scripting",
+    "system.display",
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://app.plex.tv/*",
+    "https://*.plex.direct/*",
+    "https://www.bilibili.com/*",
+    "https://*.bilibili.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "DLSS Anything",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "shared/settings.js",
+        "content/core.js",
+        "content/youtube.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://app.plex.tv/*",
+        "https://*.plex.direct/*"
+      ],
+      "js": [
+        "shared/settings.js",
+        "content/core.js",
+        "content/plex.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/*"
+      ],
+      "js": [
+        "shared/settings.js",
+        "content/core.js",
+        "content/bilibili.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "overlay/*",
+        "shared/settings.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "commands": {
+    "toggle-dlss": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Turn DLSS 5 on or off for the video on this page"
+    },
+    "toggle-compare": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Cycle compare view: DLSS 5, split, original"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://127.0.0.1:*; media-src 'self' blob:"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtkzmoyhYq4phzrqQ6005jpr66688032aTCP55dNOC3udCGlnK/xu4PNHoOyZWhN/Vg3/OuwZB/V+duWowZpoSYHNslj24LEl2/L49G8pmwpDeG2+2bPqfCaDT1EAcGgQ9woMSY63jVB0oUvt1B4bvo6byEFBBh9uCR8rJW3d1N38QqZk6Q/5sVg26WS50EF9J5XeF4VbrTt/II5WW96PJLpXC3MJSYLmuyZXbtIkt1ZK6BiOiFuORsQVOUZ/C+b1BNNG2FiaeP1ppm1PcVITv/fezjuiLkt8wh1CaAhmkt4VSvsDtXVeLw//2MJPuLalw74gSHBQTCAuoEqhe1EbWwIDAQAB",
+  "homepage_url": "https://github.com/zabusa2007/dlss-anything"
+}

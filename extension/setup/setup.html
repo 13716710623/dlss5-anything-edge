@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up DLSS Anything</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+</head>
+<body class="setup">
+  <header>
+    <img src="../icons/icon-48.png" alt="" width="32" height="32">
+    <h1>Set up DLSS Anything</h1>
+  </header>
+
+  <p class="lead">
+    DLSS Anything needs a free <strong>companion app</strong> on your computer. The app does
+    the rendering; the add-on only shows the result over the video. Setup takes about two minutes.
+  </p>
+
+  <div id="status" class="status-card" role="status" aria-live="polite">
+    <span class="dot"></span>
+    <div>
+      <strong id="status-title">Checking for the companion app…</strong>
+      <small id="status-detail"></small>
+    </div>
+  </div>
+
+  <section id="next" hidden>
+    <h2>Try it</h2>
+    <p>Open a YouTube video, click the DLSS Anything button in the toolbar (in Firefox and Chrome it may be
+      inside the puzzle-piece Extensions menu; pin it there) and switch DLSS 5 on
+      (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>). After 10–15 seconds a small
+      "DLSS 5" badge appears on the video.</p>
+    <a class="button primary" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" rel="noopener">Open a test video</a>
+  </section>
+
+  <section id="access" hidden>
+    <h2>Allow the add-on on YouTube and Plex</h2>
+    <p>Firefox asks before an add-on can work on a site.</p>
+    <button id="grant" class="primary">Allow on YouTube and Plex</button>
+  </section>
+
+  <nav class="os-tabs" aria-label="Your computer">
+    <button data-os="mac">Mac</button>
+    <button data-os="windows">Windows</button>
+    <button data-os="other">Linux / other</button>
+  </nav>
+
+  <section class="os" data-os="mac">
+    <p class="req">Needs a Mac with Apple Silicon (M1 or newer). Real DLSS 5 needs macOS 26 or newer.</p>
+    <ol class="steps">
+      <li>
+        <strong>Download the companion app</strong>
+        <a class="button primary download" data-link="downloadMac" href="#">Download for Mac</a>
+        <small>About 160 MB, a zip file.</small>
+      </li>
+      <li>
+        <strong>Open it</strong>
+        Double-click the downloaded zip (usually in Downloads) to unzip it, then open the
+        <em>DLSS-Anything-Companion-macOS</em> folder.
+      </li>
+      <li>
+        <strong>Run the installer</strong>
+        Double-click <em>Install DLSS Anything</em>. A Terminal window opens and shows the
+        progress; close it when it says <em>Done</em>.
+        <details>
+          <summary>macOS says it "cannot verify" the installer</summary>
+          Click <em>Done</em> (not <em>Move to Trash</em>). Open <em>System Settings → Privacy &amp; Security</em>,
+          scroll down to the message about <em>Install DLSS Anything</em>, click <em>Open Anyway</em>
+          and confirm with your password or Touch ID. Then double-click the installer again.
+        </details>
+      </li>
+      <li>
+        <strong>Come back to this page</strong>
+        The box at the top turns green by itself once the companion app answers.
+      </li>
+    </ol>
+  </section>
+
+  <section class="os" data-os="windows">
+    <p class="req">Real DLSS 5 needs a GeForce RTX 50 series GPU. Other PCs can use simulated mode.</p>
+    <ol class="steps">
+      <li>
+        <strong>Download the companion app</strong>
+        <a class="button primary download" data-link="downloadWindows" href="#">Download for Windows</a>
+        <small>About 115 MB, a zip file.</small>
+      </li>
+      <li>
+        <strong>Unzip it</strong>
+        In Downloads, right-click the zip, choose <em>Extract All…</em>, then <em>Extract</em>.
+        Running the installer from inside the zip does not work.
+      </li>
+      <li>
+        <strong>Run the installer</strong>
+        Open the extracted folder and double-click <em>Install DLSS Anything</em>. A window shows
+        the progress; close it when it says <em>Done</em>.
+        <details>
+          <summary>Windows says "Windows protected your PC"</summary>
+          Click <em>More info</em>, then <em>Run anyway</em>. The installer only writes to your own
+          user folder; it does not need administrator rights.
+        </details>
+      </li>
+      <li>
+        <strong>Come back to this page</strong>
+        The box at the top turns green by itself once the companion app answers.
+      </li>
+    </ol>
+  </section>
+
+  <section class="os" data-os="other">
+    <p>There is no ready-made installer for Linux yet. The companion app runs there from source,
+      with Python 3.10+, ffmpeg and yt-dlp installed; the steps are on the
+      <a data-link="homepage" href="#">project page</a>.</p>
+  </section>
+
+  <section id="real">
+    <h2>Simulated mode and real DLSS 5</h2>
+    <p>Straight after installing, the companion app runs in <strong>simulated mode</strong>: a plain
+      sharpening filter, labelled "simulated" on the video, so you can try every feature. NVIDIA's DLSS 5
+      model cannot be included in the download.</p>
+    <div class="os" data-os="mac">
+      <p>For real DLSS 5, put your own copy of <code>nvngx_dlssnr.dll</code> (version 310.8.0.0) into the
+        <em>DLSS-Anything-Companion-macOS</em> folder and double-click <em>Install DLSS Anything</em> again.
+        The model is extracted on your Mac; nothing is uploaded.</p>
+    </div>
+    <div class="os" data-os="windows">
+      <p>For real DLSS 5, download the full <em>win64</em> package of the
+        <a data-link="windowsPlayer" href="#">DLSS 5 Video Player</a>, unzip it into your Downloads folder,
+        and double-click <em>Install DLSS Anything</em> again. The installer finds it by itself.</p>
+    </div>
+  </section>
+
+
+  <footer class="setup-footer">
+    <span>Still stuck? The <a data-link="homepage" href="#">project page</a> has troubleshooting.
+      Please include what the box at the top says.</span>
+  </footer>
+
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/links.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>

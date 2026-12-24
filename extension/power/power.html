@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>DLSS 5 总开关</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="power.css">
+</head>
+<body class="power">
+  <div class="top">
+    <img src="../icons/icon-32.png" alt="" width="22" height="22">
+    <div>
+      <div class="title">DLSS 5 总开关</div>
+      <div class="sub">YouTube / Bilibili / Plex · 只对 Edge 里的视频生效</div>
+    </div>
+  </div>
+
+  <label class="master-row">
+    <span>
+      <strong id="state">DLSS 5 已关闭</strong>
+      <small id="detail">打开后，Edge 里的 YouTube / Bilibili / Plex 视频会自动启用 DLSS 5。</small>
+    </span>
+    <input id="master" type="checkbox" role="switch" aria-label="DLSS 5 总开关">
+  </label>
+
+  <div class="bottom">
+    <span class="badge">Edge 打开时显示</span>
+    <a href="../setup/setup.html" target="_blank" rel="noreferrer">设置 / Setup</a>
+  </div>
+
+  <script src="../shared/settings.js"></script>
+  <script src="power.js"></script>
+</body>
+</html>

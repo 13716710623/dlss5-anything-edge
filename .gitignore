@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.log
+*.bak
+*.backup
+server.json
+host.log
+bridge.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
